@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.log
+*.pem
+*.key
+.env
+.env.*
+.DS_Store
+.idea/
+.vscode/
+*.tar
+*.tar.gz
+*.zip

@@ -1,0 +1,9 @@
+# PureTD files
+
+The legal-move generator only, no network. Unchanged copies from [github.com/alexstrehl/puretd](https://github.com/alexstrehl/puretd) at commit `8761df717f5963a498350fb20ac3d1c5594f4684`, under the MIT License in [LICENSE](LICENSE).
+
+| File | Original path | SHA-256 |
+|---|---|---|
+| `LICENSE` | `LICENSE` | `1ef741e58afa2f1674901b5847c411c7d8c5791c004d4aa307bcc293a5e06f27` |
+| `bg_engine.c` | `c_engine/bg_engine.c` | `75c74d71eeb14be613be25dddcc225f5769a4e1ee7c82bdc863847c02195bd51` |
+| `bg_engine.h` | `c_engine/bg_engine.h` | `2734d3e355f156c383b80d33debf9bdae883c92f8c9ac11f43908959a9eb4fd7` |
