@@ -82,7 +82,7 @@ print(move.text, move.chance, cube.double, cube.take)
 - The times were not equal: about 1.2 seconds per move for x2 on a GPU, 0.2 for Open Sage on one processor core.
 - These results say nothing about stronger levels of Open Sage or about other programs in direct play.
 - Strong chose better moves than Standard in a separate test of 6,006 positions, by our own rollouts and by Open Sage's. The two have not played matches against each other.
-- On the benchmark, Strong's error rate is 0.049 lower than Standard's (0.024 to 0.073). All of the gain is in the moves; the cube decisions are the same. Open Sage [publishes](https://bgsage.ai/botperformance) 0.43 for its own 3-ply, 0.40 for XG Roller+, 0.31 for XG Roller++ and 0.18 for its strongest level. The range of Strong includes 0.31, so this does not show that it is better than XG Roller++. x2 has not played against XG.
+- On the benchmark, Strong's error rate is 0.049 lower than Standard's (0.024 to 0.073). All of the gain is in the moves; the cube decisions are the same. Open Sage [publishes](https://www.bgsage.ai/botperformance/) 0.43 for its own 3-ply, 0.40 for XG Roller+, 0.31 for XG Roller++ and 0.18 for its strongest level. The range of Strong includes 0.31, so this does not show that it is better than XG Roller++. x2 has not played against XG.
 - The benchmark has 17,892 positions. Its answers come from Open Sage, which can favour that program. For 30 of Strong's moves and 32 of Standard's it has only a rough value and no full rollout.
 
 ## Limits

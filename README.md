@@ -29,7 +29,7 @@ Wins against Open Sage, corrected for the luck of the dice. Above 50% is better 
 
 The result of Standard is not a proven lead, because its range includes 50%.
 
-On [Open Sage's public 5-point benchmark](https://bgsage.ai/botperformance) the error rate was **0.296** for Strong (0.254 to 0.339) and 0.345 for Standard (0.302 to 0.388). Lower is better. The answers of this benchmark come from Open Sage, which can favour that program. Neither engine has played against eXtreme Gammon, and these results do not show that x2 is stronger than it.
+On [Open Sage's public 5-point benchmark](https://www.bgsage.ai/botperformance/) the error rate was **0.296** for Strong (0.254 to 0.339) and 0.345 for Standard (0.302 to 0.388). Lower is better. The answers of this benchmark come from Open Sage, which can favour that program. Neither engine has played against eXtreme Gammon, and these results do not show that x2 is stronger than it.
 
 **The reported strength needs the full race tables** (46.8 GiB). The x2 results were measured with the frozen research version, the matches on Linux and the benchmark on macOS. The packaged x2 has been tested on Linux only. See [x2's results and limits](x2/README.md#results).
 
