@@ -1,5 +1,5 @@
 // RED1. Exact sparse near-deadline survival data for every physically
-// relevant Y. The source file is read once and released. See Maths-and-Game-Theory-of-Backgammon/Races/Tails.md.
+// relevant Y. The source file is read once and released. See Game-theory-maths/Races/Tails.md.
 #pragma once
 #include "edge.hpp"
 #include "../../src/tables.hpp"

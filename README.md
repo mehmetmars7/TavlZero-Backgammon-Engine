@@ -14,7 +14,7 @@ x2 has two versions with the same network. Their cube decisions are the same.
 - **Strong** is the default and the version of the final match. It looks up to three rolls ahead when the best moves are close, and is best run on a GPU.
 - **Standard** (`--standard`) is quicker. It looks up to two rolls ahead.
 
-[x2](x2/README.md) · [Mathematics](Maths-and-Game-Theory-of-Backgammon/README.md) · [x1 engine](x1/one_point/) · [Race solver](x1/race/) · [License](LICENSE)
+[x2](x2/README.md) · [Mathematics](Game-theory-maths/README.md) · [x1 engine](x1/one_point/) · [Race solver](x1/race/) · [License](LICENSE)
 
 ## Results
 
@@ -107,8 +107,8 @@ with Player() as player:
 1. [Generate legal moves](x1/one_point/board.py). Resolve forced plays and consult the [two-checker bounds](x1/one_point/small.py) where applicable.
 2. [Score positions](x1/one_point/network.py) with a network trained from random initialization by self-play. Its targets include the engine’s own three-ply evaluations, bearoff values and race bounds.
 3. [Search competing moves](x1/one_point/search.py). Keep the leading twelve and protect the best move that ends contact. Deeper stages concentrate on closer alternatives.
-4. At the fifth ply, use the same [516 weighted triples](x1/one_point/data/balanced.csv) for all candidates. The [dice construction](Maths-and-Game-Theory-of-Backgammon/Dice/Balanced-triples.md) preserves the joint distribution of each pair of rolls and every pattern of doubles. General three-roll interactions remain approximate.
-5. In a pure race, use [bounds on the chance of winning](Maths-and-Game-Theory-of-Backgammon/Races/Exact-play.md). When the race solver must choose among unresolved candidates, it uses [interval midpoints](Maths-and-Game-Theory-of-Backgammon/Races/Midpoint.md). A midpoint estimate alone gives no proof of optimality.
+4. At the fifth ply, use the same [516 weighted triples](x1/one_point/data/balanced.csv) for all candidates. The [dice construction](Game-theory-maths/Dice/Balanced-triples.md) preserves the joint distribution of each pair of rolls and every pattern of doubles. General three-roll interactions remain approximate.
+5. In a pure race, use [bounds on the chance of winning](Game-theory-maths/Races/Exact-play.md). When the race solver must choose among unresolved candidates, it uses [interval midpoints](Game-theory-maths/Races/Midpoint.md). A midpoint estimate alone gives no proof of optimality.
 
 ## Verification
 

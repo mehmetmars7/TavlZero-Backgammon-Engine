@@ -1,6 +1,6 @@
 #pragma once
 // Combinatorial address -> pip-sorted identifier and a rolling graph of
-// individual legal moves. Full turns use the canonical sources in Maths-and-Game-Theory-of-Backgammon/Races/Moves.md.
+// individual legal moves. Full turns use the canonical sources in Game-theory-maths/Races/Moves.md.
 #include "race/profile.hpp"
 #include <numeric>
 

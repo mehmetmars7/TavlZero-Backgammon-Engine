@@ -1,5 +1,5 @@
 // Exact numerator for winning on the earliest possible own turn.
-// The denominator 36^e is implicit. See Maths-and-Game-Theory-of-Backgammon/Races/Tails.md for bounds and proof.
+// The denominator 36^e is implicit. See Game-theory-maths/Races/Tails.md for bounds and proof.
 #pragma once
 #include "layouts.hpp"
 #include "dequant.hpp"

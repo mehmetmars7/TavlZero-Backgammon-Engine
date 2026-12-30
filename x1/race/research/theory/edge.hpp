@@ -1,5 +1,5 @@
 // Product or certified interval at the single overlapping finish deadline.
-// See Maths-and-Game-Theory-of-Backgammon/Races/Tails.md. Inputs to Edge must be valid separated races. The caller
+// See Game-theory-maths/Races/Tails.md. Inputs to Edge must be valid separated races. The caller
 // owns the engine and may reuse its caches, serially and non-reentrantly.
 #pragma once
 #include "earliest.hpp"

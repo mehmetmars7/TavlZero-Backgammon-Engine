@@ -1,6 +1,6 @@
 // Recover exact deadline numerators from authenticated outward-rounded RCP
 // words where a deterministic error bound fixes their integer value.
-// Inputs use the decoded 2^48 grid. See Maths-and-Game-Theory-of-Backgammon/Races/Tails.md.
+// Inputs use the decoded 2^48 grid. See Game-theory-maths/Races/Tails.md.
 #pragma once
 #include <algorithm>
 #include <cstdint>

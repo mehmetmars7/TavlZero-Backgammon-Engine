@@ -127,7 +127,7 @@ inline Timing timing(Board x) {
         six += (d + 5) / 6 * k;
         c += (d - 1) / 2 * k;
     }
-    // See the sharp duration proof in Maths-and-Game-Theory-of-Backgammon/Races/Duration.md.
+    // See the sharp duration proof in Game-theory-maths/Races/Duration.md.
     return {(six + 3) / 4, std::min((2 * p + n + 4) / 6, (p + n + c + 3) / 4)};
 }
 inline int horizon(Board x, Board y) {

@@ -1,4 +1,4 @@
-// Threshold-event tests for two random menus of options. See Maths-and-Game-Theory-of-Backgammon/Races/Events.md.
+// Threshold-event tests for two random menus of options. See Game-theory-maths/Races/Events.md.
 // All masks refer to the 21 unordered dice types. Their capacities sum to 36.
 #pragma once
 #include "layouts.hpp"

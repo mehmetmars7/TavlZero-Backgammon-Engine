@@ -1,6 +1,6 @@
 // Exact deadlines and a simultaneous-policy test using contiguous support.
 // All probabilities have integer numerators over powers of 36. No width is
-// inferred from a rounded value. See Maths-and-Game-Theory-of-Backgammon/Races/Profiles.md.
+// inferred from a rounded value. See Game-theory-maths/Races/Profiles.md.
 #pragma once
 
 #include "layouts.hpp"

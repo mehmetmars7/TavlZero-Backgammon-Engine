@@ -1,6 +1,6 @@
 // Exact timing limits for standard separated one-point backgammon.
 // Each instance describes one side. Omit checkers already borne off.
-// See Maths-and-Game-Theory-of-Backgammon/Races/Guaranteed-finish.md for the proof of guaranteed(), including the entry term.
+// See Game-theory-maths/Races/Guaranteed-finish.md for the proof of guaranteed(), including the entry term.
 #pragma once
 
 #include <algorithm>
