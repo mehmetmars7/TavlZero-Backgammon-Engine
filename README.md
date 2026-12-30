@@ -7,7 +7,7 @@
 | [**x1**](x1/one_point/) | One-point games, where any win counts the same | Not used |
 | [**x2**](x2/README.md) | Matches: checker plays, doubles, takes and passes. Tested at 5 points | Used |
 
-Both use networks trained by self-play and a selective search while the checkers can still meet. Once the sides have passed each other, a mathematical race solver bounds the winning probability and can sometimes prove which one-point move is best. x2 adds gammons, the doubling cube and the match score, and uses the rules and race solver of x1.
+Both use networks trained by self-play and a selective search while the checkers can still meet. With the table profiles, once the sides have passed each other, a mathematical race solver bounds the winning probability and can sometimes prove which one-point move is best. x2 adds gammons, the doubling cube and the match score, and uses the rules and race solver of x1.
 
 x2 has two versions with the same network. Their cube decisions are the same.
 
@@ -33,6 +33,31 @@ On [Open Sage's public 5-point benchmark](https://bgsage.ai/botperformance) the 
 
 **The reported strength needs the full race tables** (46.8 GiB). The x2 results were measured with the frozen research version, the matches on Linux and the benchmark on macOS. The packaged x2 has been tested on Linux only. See [x2's results and limits](x2/README.md#results).
 
+## Short on disk space?
+
+[Play in a browser](https://mehmetmars7.github.io/tavlzero/) with no installation, or choose **Light** for local x1 and x2. Light uses the browser’s [trained race model](x1/one_point/data/race.npz) (428 KiB) and skips both large table builds. It keeps the regular x1 and x2 networks. The shared native bearoff file still takes 36.4 MiB, in addition to Python, PyTorch and the engine files.
+
+From the repository root on Ubuntu with Python 3.10 or later, use these commands instead of the table installation below.
+
+```sh
+sudo apt-get install g++ make python3-venv
+cd x1
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+make -j4 light
+python -m one_point start 31 --profile light --device cpu --plies 1
+(cd ../x2 && python -m tavlx2 --profile light --standard 'XGID=-b----E-C---eE---c-e----B-:0:0:1:31:0:0:0:5:10')
+```
+
+Pass `--profile light` on each invocation, or `Player(profile="light")` in either Python API. Automatic selection still expects installed tables. To test just this installation, run `make test-light` from `x1/` in the active environment.
+
+### How close is Light?
+
+For separated positions, the native engines first check their shared exact bearoff lookup (up to eight home checkers per side). Otherwise Light estimates how many rolls each side needs to finish. It builds small one-sided distributions in memory for home boards or at most four checkers, and uses the neural model for other layouts. The player on roll wins if the two sides need the same number of rolls. The model learned from the full race solver. Its estimates cannot certify an optimal move.
+
+On the 400 stored x2 race positions, the mean absolute difference in game-winning probability between Light and Full was **0.042 percentage points** and the maximum was **1.46 percentage points**. These are differences in position estimates. Match strength with Light has not been measured. Use Full to reproduce the reported benchmark setup. With both profiles installed, reproduce this comparison from `x2/` using `python compare_races.py`.
+
 ## Play an opening roll with x1
 
 This also builds what x2 needs. Use 64-bit Linux, Python 3.10 or later, GCC with OpenMP, GNU Make, GMP and OpenSSL. The following commands start in the repository root on Ubuntu.
@@ -52,10 +77,11 @@ For the opening 3–1, `8/5 6/5` means moving one checker from point 8 and one f
 
 Run the remaining commands from `x1/` with the virtual environment active. The build generates the race tables locally and checks their digests. The network weights ship with the source.
 
-| Tables | Build command | Approximate table size | Use |
+| Profile | Build command in `x1/` | Race data on disk, excluding the shared bearoff file | Use |
 |---|---|---:|---|
-| Compact | `make -j4 race` | 447 MiB | Start here. The search also handles races with wide bounds. |
-| Full | `make -j4 race-full` | 46.8 GiB | Tighter race evaluation, needed for the reported strength. Allow extra disk space during generation. |
+| Light | `make -j4 light` | 428 KiB | Neural estimates for limited storage. Select explicitly. |
+| Compact | `make -j4 race && make -j4` | 447 MiB | The search also handles races with wide bounds. |
+| Full | `make -j4 race-full && make -j4` | 46.8 GiB | Tighter race evaluation, needed for the reported strength. Allow extra disk space during generation. |
 
 Both engines select the full tables when available. A CUDA device is optional. CPU searches at high depth can take considerably longer.
 
@@ -84,7 +110,7 @@ The XGID turn field sets the player on roll. A bare 26-character board assumes W
 | `--plies N` | Maximum depth from 1 to 5. The default is 5. |
 | `--ms N` | Soft contact search budget in milliseconds. Defaults to 5,000 on CUDA and 30,000 on CPU. Use 0 for unlimited search. |
 | `--device cpu` or `--device cuda` | Choose the network device explicitly. |
-| `--profile compact` or `--profile full` | Choose an installed race table set. |
+| `--profile light`, `compact` or `full` | Choose the small race model or an installed table set. |
 | `--json` or `--lines` | Write one JSON record or process a stream of JSON requests. |
 
 The race solver has a separate 95 ms search target. Neither time setting guarantees a wall-clock deadline.
@@ -108,7 +134,7 @@ with Player() as player:
 2. [Score positions](x1/one_point/network.py) with a network trained from random initialization by self-play. Its targets include the engine’s own three-ply evaluations, bearoff values and race bounds.
 3. [Search competing moves](x1/one_point/search.py). Keep the leading twelve and protect the best move that ends contact. Deeper stages concentrate on closer alternatives.
 4. At the fifth ply, use the same [516 weighted triples](x1/one_point/data/balanced.csv) for all candidates. The [dice construction](Game-theory-maths/Dice/Balanced-triples.md) preserves the joint distribution of each pair of rolls and every pattern of doubles. General three-roll interactions remain approximate.
-5. In a pure race, use [bounds on the chance of winning](Game-theory-maths/Races/Exact-play.md). When the race solver must choose among unresolved candidates, it uses [interval midpoints](Game-theory-maths/Races/Midpoint.md). A midpoint estimate alone gives no proof of optimality.
+5. With Light, search race moves using the model above. With tables, use [bounds on the chance of winning](Game-theory-maths/Races/Exact-play.md). When the race solver must choose among unresolved candidates, it uses [interval midpoints](Game-theory-maths/Races/Midpoint.md). A midpoint estimate alone gives no proof of optimality.
 
 ## Verification
 

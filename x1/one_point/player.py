@@ -31,25 +31,26 @@ class Player:
     """One caller at a time. Use as a context manager to stop the race process.
 
     device    'cuda' or 'cpu'. Default: a CUDA GPU when there is one.
-    profile   race tables: 'full', 'compact' or 'auto' for the best installed.
+    profile   'light' for the browser race model, 'full', 'compact' or 'auto' for tables.
     limit_ms  longest contact search, or None for no limit. Default: 5 s on a GPU, 30 s on a CPU.
     race_ms   search target of the race engine.
     """
 
     def __init__(self, *, device=None, profile='auto', limit_ms='auto', race_ms=95, plies=5):
         if plies not in range(1, 6): raise ValueError('plies must be 1 to 5')
-        self.race = races.engine(profile, race_ms)
-        self.profile = self.race.profile
-        self.net = Network(races.Table(self.profile), device)
+        self.race = None if profile == 'light' else races.engine(profile, race_ms)
+        self.profile = self.race.profile if self.race is not None else 'light'
+        self.net = Network(races.evaluator(self.profile), device)
         self.search = Search(self.net)
         self.plies, self.limit_ms = plies, limit_ms
         if limit_ms == 'auto': self.limit_ms = 30000 if self.net.device == 'cpu' else 5000
-        self.race.warmup()
+        if self.race is not None: self.race.warmup()
         for dice in ((4, 1), (2, 1)): self.search(START, dice, plies=min(plies, 3 if self.net.device == 'cpu' else 5))
 
     def __enter__(self): return self
     def __exit__(self, *_): self.close()
-    def close(self): self.race.solver.close()
+    def close(self):
+        if self.race is not None: self.race.solver.close()
 
     def play(self, board, dice):
         """Best move for the side to roll."""
@@ -63,7 +64,7 @@ class Player:
             return Move(after, describe(board, dice, after), float(win), kind, plies, proved, stopped, 1000*(perf_counter()-begin), others)
         x = expand(board, dice)[0]
         if len(x) == 1: return move(x[0], 1-self.net.values(x)[0][0], 'forced', proved=True)
-        if separated(board[None])[0]:
+        if self.race is not None and separated(board[None])[0]:
             r = self.race.play(*races.sides(board), dice)
             if self.profile == 'full' or r.loss_cap <= NARROW:
                 after, p = races.after(board, r.action['leave']), r.win_probability

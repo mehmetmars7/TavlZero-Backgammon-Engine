@@ -20,14 +20,22 @@ export CPLUS_INCLUDE_PATH = $(G)/include:$(G)/include/$(MULTI)
 LOCAL = LIBS="$(LIBS)"
 endif
 
-.PHONY: all race race-full test clean
-all: build/moves.so build/inputs.so build/race.so build/bear8.bin
+.PHONY: all light race race-full test test-light clean
+all: light build/race.so
+light: build/moves.so build/inputs.so build/light.so build/bear8.bin
+
+build/light.so: native/light.cpp native/rolls.h | build
+	$(CXX) -std=c++17 $(FLAGS) -shared $< -o $@
 
 # Race engine and tables, about 447 MiB or 46.8 GiB.
 race:
 	$(MAKE) -C $(RACE) $(LOCAL)
 race-full:
 	$(MAKE) -C $(RACE) $(LOCAL) full
+
+test-light: light
+	$(PYTHON) -m unittest discover -s tests -p test_light.py -v
+	cd ../x2 && $(PYTHON) -m unittest discover -s tests -p test_light.py -v
 
 test: all
 	$(PYTHON) -m unittest discover -s tests -v

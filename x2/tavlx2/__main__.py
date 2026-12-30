@@ -27,13 +27,15 @@ def main():
     p.add_argument('xgid', nargs='+', help='complete XGIDs of match positions, in quotes')
     p.add_argument('--standard', action='store_true', help='the quicker version')
     p.add_argument('--device', choices=('cuda', 'cpu'))
-    p.add_argument('--profile', choices=('auto', 'full', 'compact'), default='auto', help='race tables of x1')
+    p.add_argument('--profile', choices=('auto', 'full', 'compact', 'light'), default='auto', help='race evaluator shared with x1')
     p.add_argument('--json', action='store_true', help='one JSON record per position')
     a = p.parse_args()
+    if a.profile == 'light':
+        print('Light profile: race win chances are estimated with the browser model.', file=sys.stderr)
     try: asked = [read(x) for x in a.xgid]
     except ValueError as e: p.error(str(e))
     player = Player(not a.standard, a.device, a.profile)
-    if player.profile == 'compact': print('Compact race tables: weaker in races than the tested engine. See Install in README.md.', file=sys.stderr)
+    if player.profile == 'compact': print('Compact race tables: weaker in races than the tested engine. See the table installation in README.md.', file=sys.stderr)
     for board, dice, match in asked:
         try: m = player.play(board, dice, **match) if dice else player.cube(board, **match)
         except ValueError as e: p.error(str(e))

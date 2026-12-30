@@ -3,9 +3,9 @@
   single win, gammon win, backgammon win, single loss, gammon loss, backgammon loss
 
 The network was trained by self-play, starting from x1. It gives the win chance and
-how the wins and the losses split. In races the win chance comes from the race tables
+how the wins and the losses split. In races the win chance comes from the race evaluator
 of x1 and the network only gives the split. When both sides have borne off a checker,
-only the winner is open and the tables decide alone.
+only the winner is open and the race evaluator decides alone.
 """
 import hashlib
 from pathlib import Path
@@ -75,7 +75,9 @@ class Network:
         packed, exact, race = np.empty((n, 30), np.int8), np.empty(n, np.float32), np.empty(n, bool)
         _lib.pack(pointer(boards), n, pointer(packed), pointer(exact), pointer(race), pointer(self.bear))
         i = np.flatnonzero(race)
-        if len(i): exact[i] = self.races.bounds(boards[i]).mean(1)/ONE
+        if len(i):
+            if self.races.profile == 'light': exact[i] = self.races.win(packed[i])
+            else: exact[i] = self.races.bounds(boards[i]).mean(1)/ONE
         out, over = np.zeros((n, 6), np.float32), packed[:, 26:28].max(1) == 15
         sure = over | (exact >= 0) & (packed[:, 26:28].min(1) > 0)
         k = np.flatnonzero(sure & ~over)

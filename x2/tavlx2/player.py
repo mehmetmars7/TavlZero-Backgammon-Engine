@@ -5,7 +5,7 @@ from time import perf_counter
 import numpy as np
 
 from one_point.board import describe, expand, separated, validate
-from one_point.races import HOME, Table as Races
+from one_point.races import HOME, evaluator
 from .network import Network
 from .prices import Prices, Score, Table
 
@@ -47,7 +47,7 @@ class Player:
     def __init__(self, strong=True, device=None, profile='auto', threads=8):
         if profile == 'auto': profile = 'full' if (HOME/'data/all.rab').exists() else 'compact'
         self.strong, self.profile = strong, profile
-        self.prices, self.table, self.scores = Prices(Network(Races(profile), device, threads), None), Table.load(), {}
+        self.prices, self.table, self.scores = Prices(Network(evaluator(profile), device, threads), None), Table.load(), {}
 
     def at(self, away, crawford=False):
         a, b = map(int, away)

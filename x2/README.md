@@ -4,7 +4,17 @@
 
 x2 chooses checker plays, doubles, takes and passes at any score of a match up to 9 points. One network trained by self-play judges the positions. Mathematics adds the cube and the match score, and x1's race solver gives the winning chances once the sides have passed each other.
 
-## Install
+## Limited storage
+
+Choose [the Light installation](../README.md#short-on-disk-space) to use the same small race model as the [browser game](https://mehmetmars7.github.io/tavlzero/). From `x1/` use `make -j4 light` instead of both make commands below. Then run from `x2/` with the virtual environment active.
+
+```sh
+python -m tavlx2 --profile light --standard 'XGID=-b----E-C---eE---c-e----B-:0:0:1:31:0:0:0:5:10'
+```
+
+In Python, use `Player(profile="light")`. Both Standard and Strong support Light. It replaces the large race tables with a 428 KiB model and small in-memory distributions, keeping the shared 36.4 MiB bearoff file. The x2 network still estimates gammons and backgammons. Light has no match benchmark yet.
+
+## Install with tables
 
 x2 uses the rules, input encoder and race solver of [x1](../x1) and has nothing to compile itself. Use 64-bit Linux, Python 3.10 or later, GCC with OpenMP, GNU Make, GMP and OpenSSL. From the repository root on Ubuntu:
 
@@ -39,7 +49,7 @@ python -m tavlx2 'XGID=-a-B-BD-B---bC---c-dbb--A-:0:0:1:00:2:1:0:5:10'
 |---|---|
 | `--standard` | The quicker version. Without it: Strong |
 | `--device cpu` or `--device cuda` | Where the network runs |
-| `--profile compact` or `--profile full` | Race tables |
+| `--profile light`, `compact` or `full` | Browser race model or installed tables |
 | `--json` | One JSON record per position |
 
 Strong is made for a GPU, where a move took about 1.2 seconds in the match below. On a processor it can take many seconds, and `--standard` is quicker.
@@ -91,6 +101,8 @@ print(move.text, move.chance, cube.double, cube.take)
 No scores, games, weights or match tables of another program were used in training. Open Sage and GNU Backgammon served only as opponents and judges.
 
 ## Tests
+
+For a Light-only build use `python -m unittest discover -s tests -p test_light.py -v`. For table builds use the following commands.
 
 ```sh
 python -m unittest discover -s tests -v

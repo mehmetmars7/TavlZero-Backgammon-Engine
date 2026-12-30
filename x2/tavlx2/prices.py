@@ -40,7 +40,8 @@ class Table:
 
     @classmethod
     def load(cls, path=CHANCES):
-        return cls({(a, b, k): v for a, b, k, v in json.load(open(path))['values']})
+        with open(path) as f:
+            return cls({(a, b, k): v for a, b, k, v in json.load(f)['values']})
 
 
 class Score:

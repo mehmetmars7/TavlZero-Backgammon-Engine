@@ -1,5 +1,6 @@
 """Separated races, from the race engine in the folder race."""
 import ctypes as C
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -22,6 +23,36 @@ def engine(profile, budget_ms):
     if str(HOME) not in sys.path: sys.path.insert(0, str(HOME))
     from pure_race import RacePlayer
     return RacePlayer(budget_ms=budget_ms, profile=profile)
+
+
+class Light:
+    """Estimate the next roller's chance directly, without any race files in HOME."""
+
+    profile = 'light'
+
+    def __init__(self):
+        path = ROOT/'one_point/data/race.npz'
+        if hashlib.sha256(path.read_bytes()).hexdigest() != '356f46f7199cf6a0ee34bf2ac9c3d47ade3ddff6ffc768eca31d9e2e1e9a895f':
+            raise RuntimeError(f'{path} has changed')
+        with np.load(path, allow_pickle=False) as data:
+            weights = np.ascontiguousarray(data['weights'], dtype=np.float32)
+        self.lib = library('light.so')
+        self.lib.light_win.restype = None
+        if not self.lib.light_init(pointer(weights), weights.size):
+            raise RuntimeError('Unexpected race model size')
+
+    def win(self, packed):
+        """Only pass rows flagged as races by the native input encoder."""
+        rows = np.ascontiguousarray(packed, np.int8).reshape(-1, 30)
+        out = np.empty(len(rows), np.float32)
+        self.lib.light_win(pointer(rows), len(rows), pointer(out))
+        return out
+
+
+def evaluator(profile):
+    if profile == 'light': return Light()
+    if profile not in ('compact', 'full'): raise ValueError('unknown race profile')
+    return Table(profile)
 
 
 class Table:

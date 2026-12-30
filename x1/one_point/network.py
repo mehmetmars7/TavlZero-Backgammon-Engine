@@ -4,7 +4,8 @@ Finished games and bearoffs with at most eight checkers per side are read from a
 table. Other races get the middle of their pure-race bounds. Our own network,
 trained from zero by self-play, scores everything else. With the compact race
 tables most bounds are wide. Then the network scores the race too, kept inside
-the bounds, and the search goes on.
+the bounds, and the search goes on. Light uses the browser race model and
+keeps its estimates open for deeper search.
 
 The network reads each board from the side that rolls next: 196 inputs for the
 checkers, and lookup rows for every four neighbouring points, for the rolls that
@@ -86,7 +87,10 @@ class Network:
         """Scores, and which of them come from a table and need no search."""
         packed, score, race = self.inputs(boards)
         race = np.flatnonzero(race)
-        if len(race):
+        light = self.races.profile == 'light'
+        if len(race) and light:
+            score[race] = self.races.win(packed[race])
+        elif len(race):
             bounds = self.races.bounds(boards[race])/ONE
             sure = bounds[:, 1]-bounds[:, 0] <= self.width
             score[race[sure]] = bounds[sure].mean(1)
@@ -94,5 +98,7 @@ class Network:
         open_ = np.flatnonzero(score < 0)
         solved = score >= 0
         if len(open_): score[open_] = self.forward(packed[open_])
-        if len(race): score[race] = score[race].clip(*bounds.T)
+        if len(race):
+            if light: solved[race] = False
+            else: score[race] = score[race].clip(*bounds.T)
         return score, solved

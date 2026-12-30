@@ -25,10 +25,12 @@ def main():
     p.add_argument('--lines', action='store_true', help='read JSON lines with position and dice from standard input')
     p.add_argument('--json', action='store_true', help='print one JSON record')
     p.add_argument('--device', choices=('cuda', 'cpu'))
-    p.add_argument('--profile', choices=('auto', 'full', 'compact'), default='auto')
+    p.add_argument('--profile', choices=('auto', 'full', 'compact', 'light'), default='auto')
     p.add_argument('--ms', type=int, help='longest contact search, 0 for no limit. Default: 5000 on a GPU, 30000 on a CPU')
     p.add_argument('--plies', type=int, choices=range(1, 6), default=5)
     a = p.parse_args()
+    if a.profile == 'light':
+        print('Light profile: race win chances are estimated with the browser model.', file=sys.stderr)
     if a.lines == (a.position is not None): p.error('give a position, or --lines')
 
     def read(position, dice):

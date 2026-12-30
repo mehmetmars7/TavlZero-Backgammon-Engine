@@ -106,6 +106,7 @@ class Search:
 
     def safe_exit(self, x, best):
         """If we leave contact, take another exit when the bounds prove it better."""
+        if self.net.races.profile == 'light': return int(best)
         exits = np.flatnonzero(separated(x))
         if best not in exits or len(exits) < 2: return int(best)
         bounds = self.net.races.bounds(x[exits])
