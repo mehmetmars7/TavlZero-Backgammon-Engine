@@ -1,10 +1,10 @@
 cff-version: 1.2.0
 message: "Please cite TavlZero if you use it in your research."
-title: "TavlZero: A one-point backgammon engine"
-version: "x1"
+title: "TavlZero: Backgammon engines for one-point games and matches"
+version: "x2"
 type: software
 authors:
   - given-names: "Mehmet Mars"
     family-names: "Seven"
-license: MIT
+license-url: "https://github.com/mehmetmars7/TavlZero-Backgammon-Engine/blob/main/LICENSE"
 repository-code: "https://github.com/mehmetmars7/TavlZero-Backgammon-Engine"

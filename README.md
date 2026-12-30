@@ -1,16 +1,41 @@
 # TavlZero
 
-**A one-point backgammon engine**
+**Two backgammon engines: x1 for one-point games, x2 for matches**
 
-TavlZero x1 takes a board and a roll, chooses a legal move and estimates the mover’s chance of winning. A single win, a gammon and a backgammon have the same value. There is no doubling cube.
+| Engine | Made for | Gammons, cube and match score |
+|---|---|---|
+| [**x1**](x1/one_point/) | One-point games, where any win counts the same | Not used |
+| [**x2**](x2/README.md) | Matches: checker plays, doubles, takes and passes. Tested at 5 points | Used |
 
-While the checkers can still meet, x1 combines a self-play network with selective search up to five plies. Once the sides have passed each other, a mathematical race solver bounds the winning probability and can sometimes prove which move is best.
+Both use networks trained by self-play and a selective search while the checkers can still meet. Once the sides have passed each other, a mathematical race solver bounds the winning probability and can sometimes prove which one-point move is best. x2 adds gammons, the doubling cube and the match score, and uses the rules and race solver of x1.
 
-[Mathematics](Maths-and-Game-Theory-of-Backgammon/README.md) · [Engine](x1/one_point/) · [Race solver](x1/race/) · [License](LICENSE)
+x2 has two versions with the same network. Their cube decisions are the same.
 
-## Play an opening roll
+- **Strong** is the default and the version of the final match. It looks up to three rolls ahead when the best moves are close, and is best run on a GPU.
+- **Standard** (`--standard`) is quicker. It looks up to two rolls ahead.
 
-Use 64-bit Linux, Python 3.10 or later, GCC with OpenMP, GNU Make, GMP and OpenSSL. The following commands start in the repository root on Ubuntu.
+[x2](x2/README.md) · [Mathematics](Maths-and-Game-Theory-of-Backgammon/README.md) · [x1 engine](x1/one_point/) · [Race solver](x1/race/) · [License](LICENSE)
+
+## Results
+
+Wins against Open Sage, corrected for the luck of the dice. Above 50% is better than Open Sage.
+
+| Engine | Opponent | Played | Corrected | 95% range | Plain wins |
+|---|---|---|---:|---:|---:|
+| x1 | Open Sage 4-ply | 1,000 one-point games | **50.69%** | 50.44% to 50.94% | 49.60% |
+| x1 | Open Sage 3-ply | 2,000 one-point games | **50.72%** | 50.55% to 50.89% | 52.05% |
+| x2 Strong | Open Sage 3-ply | 996 matches to 5 points | **50.54%** | 50.25% to 50.84% | 54.2% |
+| x2 Standard | Open Sage 3-ply | 700 matches to 5 points | 50.20% | 49.87% to 50.53% | 51.7% |
+
+The result of Standard is not a proven lead, because its range includes 50%.
+
+On [Open Sage's public 5-point benchmark](https://bgsage.ai/botperformance) the error rate was **0.296** for Strong (0.254 to 0.339) and 0.345 for Standard (0.302 to 0.388). Lower is better. The answers of this benchmark come from Open Sage, which can favour that program. Neither engine has played against eXtreme Gammon, and these results do not show that x2 is stronger than it.
+
+**The reported strength needs the full race tables** (46.8 GiB). The x2 results were measured with the frozen research version, the matches on Linux and the benchmark on macOS. The packaged x2 has been tested on Linux only. See [x2's results and limits](x2/README.md#results).
+
+## Play an opening roll with x1
+
+This also builds what x2 needs. Use 64-bit Linux, Python 3.10 or later, GCC with OpenMP, GNU Make, GMP and OpenSSL. The following commands start in the repository root on Ubuntu.
 
 ```sh
 sudo apt-get install g++ make libgmp-dev libssl-dev python3-venv
@@ -30,11 +55,21 @@ Run the remaining commands from `x1/` with the virtual environment active. The b
 | Tables | Build command | Approximate table size | Use |
 |---|---|---:|---|
 | Compact | `make -j4 race` | 447 MiB | Start here. The search also handles races with wide bounds. |
-| Full | `make -j4 race-full` | 46.8 GiB | Optional upgrade for tighter race evaluation. Allow extra disk space during generation. |
+| Full | `make -j4 race-full` | 46.8 GiB | Tighter race evaluation, needed for the reported strength. Allow extra disk space during generation. |
 
-The player selects the full tables when available. A CUDA device is optional. CPU searches at high depth can take considerably longer.
+Both engines select the full tables when available. A CUDA device is optional. CPU searches at high depth can take considerably longer.
 
-## Analyze a position
+## Ask x2 in a match
+
+After the build above, with the virtual environment active:
+
+```sh
+(cd ../x2 && python -m tavlx2 --standard 'XGID=-b----E-C---eE---c-e----B-:0:0:1:31:0:0:0:5:10')
+```
+
+Without `--standard` the Strong version answers. [x2's guide](x2/README.md) covers cube decisions, options and Python.
+
+## Analyze a one-point position with x1
 
 ```sh
 python -m one_point 'XGID=-b----E-C---eE---c-e----B-:0:0:1:31:0:0:0:1:10'
@@ -54,7 +89,7 @@ The XGID turn field sets the player on roll. A bare 26-character board assumes W
 
 The race solver has a separate 95 ms search target. Neither time setting guarantees a wall-clock deadline.
 
-## Python API
+## Python API of x1
 
 ```python
 from one_point import START, Player
@@ -77,20 +112,24 @@ with Player() as player:
 
 ## Verification
 
-To check the packaged source files, run `sha256sum -c SHA256SUMS` at the repository root before building. After building, run the tests from `x1/`.
+To check the packaged source files, run `sha256sum -c SHA256SUMS` at the repository root before building. After building, run the tests of x1 from `x1/`.
 
 ```sh
 python -m unittest discover -s tests -p 'test_dice_law.py' -v
 make test
 ```
 
-The first command checks the dice probabilities with integer arithmetic. The complete suite exercises move generation, search and race handling. The reference test for full tables skips itself under the compact profile.
+The first command checks the dice probabilities with integer arithmetic. The complete suite exercises move generation, search and race handling. The reference test for full tables skips itself under the compact profile. The [tests of x2](x2/README.md#tests) run from `x2/`.
 
 ## License and attribution
 
-Copyright © 2026 Mehmet Mars Seven. See the [MIT license](LICENSE) and [citation metadata](CITATION.cff).
+Copyright © 2026 Mehmet Mars Seven. The [TavlZero Attribution License 1.0](LICENSE) permits commercial use, including in closed-source software.
 
-The legal-move generator is from PureTD by Alex Strehl. Its [notice](x1/third_party/puretd/NOTICE) and [MIT license](x1/third_party/puretd/LICENSE) accompany the source. TavlZero uses its own [network weights](x1/one_point/data/network.pt).
+If you distribute software incorporating any part of TavlZero or offer a service using it, credit the project and author in a place users can readily find. Include the license with distributions. For published research, see the [citation metadata](CITATION.cff).
+
+> Uses [TavlZero](https://github.com/mehmetmars7/TavlZero-Backgammon-Engine) by Mehmet Mars Seven
+
+The legal-move generator is from PureTD by Alex Strehl. Its [notice](x1/third_party/puretd/NOTICE) and [MIT license](x1/third_party/puretd/LICENSE) accompany the source. TavlZero uses its own network weights, for [x1](x1/one_point/data/network.pt) and for [x2](x2/tavlx2/data/network.pt).
 
 ## Acknowledgments
 

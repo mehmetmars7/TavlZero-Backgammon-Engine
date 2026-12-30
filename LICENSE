@@ -1,21 +1,41 @@
-MIT License
+TavlZero Attribution License 1.0
 
 Copyright (c) 2026 Mehmet Mars Seven
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+This license covers the original TavlZero code, model weights, documentation
+and other materials distributed under it (the "Materials"). Third-party
+materials, including the PureTD move generator, retain their own licenses.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+You may use, copy, modify, combine, publish, distribute, sublicense, host
+and sell all or any part of the Materials, free of charge, for any purpose,
+including in commercial and proprietary products. You do not have to
+publish your source code. These permissions are subject to the following
+conditions.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+1. Include this license and copyright notice with any distribution of
+   the Materials or any part of them, including modified versions.
+   For binary distributions, accompanying documentation is sufficient.
+
+2. If you distribute a work incorporating any part of the Materials or
+   provide a service that uses any part of them, including modified parts,
+   give recipients or users the following credit or an equivalent credit
+   naming the project and author and including the project URL.
+
+   Uses TavlZero by Mehmet Mars Seven
+   https://github.com/mehmetmars7/TavlZero-Backgammon-Engine
+
+   Place the credit where users can readily find it, such as in the
+   documentation, credits, About screen or a linked legal notices page.
+   For published research using the Materials, a citation containing the
+   same information satisfies this credit requirement.
+
+Private use without distribution, publication or provision of a service
+to others requires no public acknowledgment.
+
+THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+OUT OF OR IN CONNECTION WITH THE MATERIALS OR THE USE OR OTHER DEALINGS IN THE
+MATERIALS.
